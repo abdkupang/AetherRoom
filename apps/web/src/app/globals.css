@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Light mode - Elegant Warm Neutral */
+  --background: 60 5% 96%; /* #F5F5F4 stone-100 */
+  --foreground: 24 10% 10%; /* #1c1917 stone-900 */
+  --surface: 0 0% 100%; /* white */
+  --surface-raised: 60 5% 96%;
+  --surface-overlay: 0 0% 100%;
+  --border: 60 5% 90%; /* stone-200 */
+  --input: 60 5% 90%;
+  --ring: 24 10% 10%; /* stone-900 */
+  --primary: 24 10% 10%;
+  --primary-foreground: 60 5% 96%;
+  --secondary: 60 5% 90%;
+  --secondary-foreground: 24 10% 10%;
+  --muted: 60 5% 90%;
+  --muted-foreground: 24 5% 40%;
+  --accent: 60 5% 90%;
+  --accent-foreground: 24 10% 10%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Aether specific (Re-mapped to Stone/Warm Neutral) */
+  --aether-primary: #1c1917; /* stone-900 */
+  --aether-primary-light: #44403c; /* stone-700 */
+  --aether-primary-dark: #0c0a09; /* stone-950 */
+  --aether-secondary: #d6d3d1; /* stone-300 */
+  --aether-gold: #d4a373; /* warm architectural tone */
+  --aether-warm: #dda15e; 
+  --aether-surface: rgba(250, 250, 249, 0.9);
+  --aether-glass: rgba(255, 255, 255, 0.6);
+  --aether-glass-border: rgba(0, 0, 0, 0.05);
+  --editor-bg: #f5f5f4;
+  --canvas-grid: rgba(28, 25, 23, 0.05);
+}
+
+.dark {
+  /* Dark mode - Deep Elegant Stone */
+  --background: 24 10% 10%; /* stone-900 */
+  --foreground: 60 5% 96%; /* stone-100 */
+  --surface: 24 10% 12%; 
+  --surface-raised: 24 10% 15%;
+  --surface-overlay: 24 10% 18%;
+  --border: 24 10% 20%;
+  --input: 24 10% 20%;
+  --ring: 60 5% 96%;
+  --primary: 60 5% 96%;
+  --primary-foreground: 24 10% 10%;
+  --secondary: 24 10% 15%;
+  --secondary-foreground: 60 5% 96%;
+  --muted: 24 10% 15%;
+  --muted-foreground: 24 5% 60%;
+  --accent: 24 10% 15%;
+  --accent-foreground: 60 5% 96%;
+  --destructive: 0 63% 31%;
+  --destructive-foreground: 210 40% 98%;
+
+  --aether-surface: rgba(28, 25, 23, 0.8);
+  --aether-glass: rgba(28, 25, 23, 0.5);
+  --aether-glass-border: rgba(255, 255, 255, 0.08);
+  --editor-bg: #1c1917;
+  --canvas-grid: rgba(245, 245, 244, 0.05);
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(28, 25, 23, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 25, 23, 0.4);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(245, 245, 244, 0.2);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 245, 244, 0.4);
+}
+
+/* Glass effect */
+.glass {
+  background: var(--aether-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--aether-glass-border);
+}
+
+.glass-strong {
+  background: var(--aether-surface);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--aether-glass-border);
+}
+
+/* Glow text - removed neon, made it subtle shadow */
+.text-glow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.text-glow-gold {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Gradient text - Elegant metallic / stone gradients */
+.gradient-text {
+  background: linear-gradient(135deg, #44403c 0%, #78716c 50%, #44403c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dark .gradient-text {
+  background: linear-gradient(135deg, #f5f5f4 0%, #d6d3d1 50%, #f5f5f4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #d4a373 0%, #bc6c25 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Blueprint grid - architectural style */
+.blueprint-grid {
+  background-image:
+    linear-gradient(var(--canvas-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.blueprint-grid-large {
+  background-image:
+    linear-gradient(var(--canvas-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px),
+    linear-gradient(var(--canvas-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+
+/* Canvas editor grid */
+.editor-canvas-grid {
+  background-color: var(--editor-bg);
+  background-image:
+    linear-gradient(var(--canvas-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Shimmer skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--surface)) 25%,
+    hsl(var(--surface-raised)) 50%,
+    hsl(var(--surface)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus ring */
+.focus-ring {
+  outline: none;
+  ring-width: 2px;
+  ring-color: var(--aether-primary);
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Lenis smooth scroll */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Editor specific */
+.editor-toolbar {
+  background: var(--aether-surface);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.editor-sidebar {
+  background: var(--aether-surface);
+  border-right: 1px solid var(--border);
+}
+
+.editor-panel {
+  background: var(--aether-surface);
+  border-left: 1px solid var(--border);
+}
+
+/* Furniture card drag */
+.furniture-card-dragging {
+  opacity: 0.5;
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Tooltip */
+.tooltip {
+  position: relative;
+}
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  font-size: 11px;
+  font-family: var(--font-body);
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 50;
+}
+.tooltip:hover::after {
+  opacity: 1;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

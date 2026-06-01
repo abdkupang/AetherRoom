@@ -1,0 +1,200 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  PRO
+  ADMIN
+}
+
+enum UserPlan {
+  FREE
+  PRO
+  ENTERPRISE
+}
+
+enum CollabRole {
+  OWNER
+  EDITOR
+  VIEWER
+}
+
+enum RoomStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum AIGenerationType {
+  LAYOUT
+  PALETTE
+  FURNITURE_SUGGEST
+  STYLE_SUGGESTION
+  CHAT
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  name          String
+  passwordHash  String
+  avatar        String?
+  role          UserRole  @default(USER)
+  plan          UserPlan  @default(FREE)
+  isVerified    Boolean   @default(false)
+  refreshToken  String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  rooms               Room[]
+  collaborations      Collaboration[]
+  activities          Activity[]
+  aiGenerations       AIGeneration[]
+  favoriteFurniture   FavoriteFurniture[]
+
+  @@index([email])
+}
+
+model Room {
+  id          String      @id @default(uuid())
+  name        String
+  description String?
+  style       String?
+  status      RoomStatus  @default(DRAFT)
+  isPublic    Boolean     @default(false)
+  thumbnail   String?
+  ownerId     String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  // Relations
+  owner          User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  layouts        RoomLayout[]
+  collaborations Collaboration[]
+  activities     Activity[]
+  aiGenerations  AIGeneration[]
+
+  @@index([ownerId])
+  @@index([status])
+}
+
+model RoomLayout {
+  id          String    @id @default(uuid())
+  roomId      String
+  version     Int       @default(1)
+  name        String    @default("Layout 1")
+  layoutData  Json      // Stores items array + roomConfig
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId])
+  @@unique([roomId, version])
+}
+
+model FurnitureItem {
+  id          String    @id @default(uuid())
+  name        String
+  category    String
+  style       String[]
+  description String?
+  dimensions  Json      // { width, height, depth }
+  modelUrl    String?
+  thumbnailUrl String?
+  color       String    @default("#6b7280")
+  isActive    Boolean   @default(true)
+  metadata    Json?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  favorites FavoriteFurniture[]
+
+  @@index([category])
+}
+
+model FavoriteFurniture {
+  id          String    @id @default(uuid())
+  userId      String
+  furnitureId String
+  createdAt   DateTime  @default(now())
+
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  furniture FurnitureItem @relation(fields: [furnitureId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, furnitureId])
+  @@index([userId])
+}
+
+model Collaboration {
+  id          String     @id @default(uuid())
+  roomId      String
+  userId      String
+  role        CollabRole @default(VIEWER)
+  inviteToken String?    @unique
+  isAccepted  Boolean    @default(false)
+  invitedEmail String?
+  joinedAt    DateTime?
+  createdAt   DateTime   @default(now())
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+  @@index([roomId])
+  @@index([userId])
+}
+
+model Activity {
+  id        String    @id @default(uuid())
+  userId    String
+  roomId    String?
+  action    String
+  detail    Json?
+  createdAt DateTime  @default(now())
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room Room? @relation(fields: [roomId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([roomId])
+  @@index([createdAt])
+}
+
+model AIGeneration {
+  id        String           @id @default(uuid())
+  userId    String
+  roomId    String?
+  type      AIGenerationType
+  prompt    String
+  result    Json
+  tokens    Int              @default(0)
+  createdAt DateTime         @default(now())
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room Room? @relation(fields: [roomId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([type])
+}
+
+model Project {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  ownerId     String
+  isArchived  Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([ownerId])
+}
